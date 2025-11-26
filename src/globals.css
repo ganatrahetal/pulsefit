@@ -5,13 +5,13 @@
 
 :root {
   --font-size: 16px;
-  --background: #f8fafc;
+  --background: #ffffff;
   --foreground: oklch(0.145 0 0);
   --card: #ffffff;
   --card-foreground: oklch(0.145 0 0);
-  --popover: #ffffff;
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #0ea5e9;
+  --primary: #030213;
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.95 0.0058 264.53);
   --secondary-foreground: #030213;
@@ -21,9 +21,9 @@
   --accent-foreground: #030213;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
+  --border: rgba(0, 0, 0, 0.1);
   --input: transparent;
-  --input-background: #ffffff;
+  --input-background: #f3f3f5;
   --switch-background: #cbced4;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
@@ -33,14 +33,14 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.75rem;
-  --sidebar: #ffffff;
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #0ea5e9;
+  --sidebar-primary: #030213;
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: rgba(0, 0, 0, 0.06);
+  --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 }
 
@@ -120,13 +120,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-
 }
 
 @layer base {
@@ -136,7 +129,6 @@
 
   body {
     @apply bg-background text-foreground;
-    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
   }
 }
 
@@ -197,231 +189,4 @@
 
 html {
   font-size: var(--font-size);
-}
-
-/* Custom animations and transitions */
-@layer utilities {
-
-  /* Smooth hover animation base */
-  /* .card-hover {
-    @apply transition-all duration-300;
-  } */
-
-  /* Hover effects (correct way — no hover: in @apply) */
-  /* .card-hover:hover {
-    @apply shadow-2xl -translate-y-2 scale-105;
-  } */
-
-  /* Soft shadow utility */
-  .soft-shadow {
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08),
-      0 2px 8px rgba(0, 0, 0, 0.04);
-  }
-
-  /* Gradient utilities */
-  .gradient-primary {
-    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #0284c7 100%);
-  }
-
-  .gradient-success {
-    background: linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #059669 100%);
-  }
-
-  .gradient-warning {
-    background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #d97706 100%);
-  }
-
-  .gradient-danger {
-    background: linear-gradient(135deg, #ef4444 0%, #f43f5e 50%, #dc2626 100%);
-  }
-
-  .glass-effect {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  }
-
-  button,
-  a,
-  [role="button"],
-  .clickable {
-    @apply cursor-pointer;
-  }
-
-  button:disabled,
-  [disabled] {
-    @apply cursor-not-allowed;
-  }
-
-  /* Soft UI Dropdown Styles */
-  select,
-  [role="combobox"] {
-    @apply transition-all duration-200;
-  }
-}
-
-/* Soft UI Select/Dropdown Styling */
-[data-radix-select-viewport],
-[data-radix-popper-content-wrapper] {
-  animation: fadeIn 0.2s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Soft shadow for dropdowns */
-[role="listbox"],
-[data-radix-select-content] {
-  background: rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 0, 0, 0.05) !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-  border-radius: 12px !important;
-}
-
-[data-radix-select-item] {
-  @apply transition-all duration-150;
-  border-radius: 8px !important;
-  margin: 2px 4px !important;
-}
-
-[data-radix-select-item]:hover,
-[data-radix-select-item][data-highlighted] {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
-  color: #0284c7 !important;
-}
-
-/* Ensure all form elements have visible backgrounds */
-input[data-slot="input"],
-textarea,
-select,
-[data-slot="select-trigger"] {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-}
-
-input[data-slot="input"]:focus,
-textarea:focus,
-[data-slot="select-trigger"]:focus {
-  background-color: #ffffff !important;
-  border-color: #0ea5e9 !important;
-}
-
-/* Dialog backgrounds */
-[data-slot="dialog-content"] {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
-}
-
-/* Textarea specific */
-textarea {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-  border-radius: 0.5rem;
-  padding: 0.75rem;
-  transition: all 0.2s;
-}
-
-textarea:focus {
-  background-color: #ffffff !important;
-  border-color: #0ea5e9 !important;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
-}
-
-/* Select trigger with white background */
-[data-slot="select-trigger"] {
-  background-color: #ffffff !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-[data-slot="select-trigger"]:hover {
-  border-color: rgba(0, 0, 0, 0.2) !important;
-}
-
-/* Popover content */
-[data-slot="popover-content"] {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12) !important;
-}
-
-/* Ensure textarea has proper background */
-[data-slot="textarea"] {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-}
-
-[data-slot="textarea"]:focus {
-  background-color: #ffffff !important;
-  border-color: #0ea5e9 !important;
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
-}
-
-/* Label visibility */
-[data-slot="label"] {
-  color: #374151 !important;
-  margin-bottom: 0.5rem;
-  display: block;
-}
-
-/* Soft UI Scrollbar Styles */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(203, 213, 225, 0.6) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 10px;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, rgba(148, 163, 184, 0.4) 0%, rgba(203, 213, 225, 0.5) 100%);
-  border-radius: 10px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  transition: all 0.3s ease;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, rgba(100, 116, 139, 0.6) 0%, rgba(148, 163, 184, 0.7) 100%);
-  background-clip: padding-box;
-}
-
-*::-webkit-scrollbar-thumb:active {
-  background: linear-gradient(135deg, rgba(71, 85, 105, 0.7) 0%, rgba(100, 116, 139, 0.8) 100%);
-  background-clip: padding-box;
-}
-
-/* Scrollbar for dark mode */
-.dark *::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, rgba(71, 85, 105, 0.5) 0%, rgba(100, 116, 139, 0.6) 100%);
-  background-clip: padding-box;
-}
-
-.dark *::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, rgba(100, 116, 139, 0.7) 0%, rgba(148, 163, 184, 0.8) 100%);
-  background-clip: padding-box;
-}
-
-.card-hover {
-  @apply -translate-y-2; /* this is valid */
-  @apply shadow-2xl;     /* if you want shadow */
 }
